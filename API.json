@@ -1,7 +1,7 @@
 {
   "name": "whisper.cpp-fastapi",
   "version": "1.0",
-  "base_url": "http://localhost:8000",
+  "base_url": "http://localhost:8123",
   "endpoints": [
     {
       "path": "/transcribe",
@@ -35,8 +35,7 @@
       "responses": {
         "200": {
           "content_type": "application/json",
-          "description": "Successful transcription. Usually the raw JSON output from whisper-cli (contains `segments` and `text`). If parsing fails, the server returns a simple object `{ \"text\": \"...\" }`.
-",
+          "description": "Successful transcription. Usually the raw JSON output from whisper-cli (contains `segments` and `text`). If parsing fails, the server returns a simple object `{ \"text\": \"...\" }`.",
           "examples": [
             {
               "type": "whisper_json",
@@ -71,8 +70,8 @@
     "file_types": "Prefer WAV (PCM) for best results; compressed formats OK if supported by whisper-cli. Ensure sampling rate is consistent (e.g., 16 kHz+)."
   },
   "examples": {
-    "curl": "curl -X POST \"http://localhost:8000/transcribe?language=en&translate=false\" -H \"accept: application/json\" -F \"file=@/path/to/chunk.wav;type=audio/wav\"",
-    "python_requests": "import requests\nwith open('chunk.wav','rb') as f:\n    r = requests.post('http://localhost:8000/transcribe', params={'language':'en','translate':'false'}, files={'file': f})\nprint(r.json())"
+    "curl": "curl -X POST \"http://localhost:8123/transcribe?language=en&translate=false\" -H \"accept: application/json\" -F \"file=@/path/to/chunk.wav;type=audio/wav\"",
+    "python_requests": "import requests\nwith open('chunk.wav','rb') as f:\n    r = requests.post('http://localhost:8123/transcribe', params={'language':'en','translate':'false'}, files={'file': f})\nprint(r.json())"
   },
   "env_vars": {
     "WHISPER_BIN": "Path to whisper-cli binary (overrides default)",
